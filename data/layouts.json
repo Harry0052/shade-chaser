@@ -1,0 +1,133 @@
+{
+	"_comment": "Authored street chunks. Coordinates: x across the street (28-362), d = distance up the chunk (0-len). Shadows: rect [x, d, w, h], circle [x, d, r] or poly [[x, d], ...]. move = sideways/forward drift (amp, period); signal = shade that switches on and off. chain = the ordered stationary shadows that guarantee a viable route (verified by tests). Hazards: vent (static) and cart (crosses the whole street on a fixed timetable). Every cart lane has a tall strip of chain shade ending just before it and another starting just after, so a full cart cycle can always be watched from the shade.",
+	"districts": [
+		{"id": "district_plaza", "name": "Sandstone Plaza", "chunks": ["p1", "p2", "p3", "p4"]},
+		{"id": "district_harbor", "name": "Harbor Market", "chunks": ["h1", "h2", "h3", "h4"]}
+	],
+	"tutorial": "t1",
+	"chunks": {
+		"t1": {
+			"len": 760,
+			"shadows": [
+				{"id": "a", "kind": "awning", "rect": [110, 20, 170, 150]},
+				{"id": "b", "kind": "awning", "rect": [60, 300, 180, 140]},
+				{"id": "c", "kind": "awning", "rect": [170, 560, 170, 150]}
+			],
+			"chain": ["a", "b", "c"],
+			"waters": [[250, 500]],
+			"hazards": []
+		},
+		"p1": {
+			"len": 760,
+			"shadows": [
+				{"id": "a", "kind": "awning", "rect": [40, 20, 150, 130]},
+				{"id": "b", "kind": "tree", "circle": [265, 255, 64]},
+				{"id": "c", "kind": "building", "poly": [[28, 380], [175, 380], [215, 500], [28, 500]]},
+				{"id": "d", "kind": "awning", "rect": [205, 590, 150, 130]},
+				{"id": "m1", "kind": "cloud", "circle": [195, 330, 66], "move": {"amp": [105, 0], "period": 7.5}},
+				{"id": "m2", "kind": "signal", "rect": [40, 560, 120, 110], "signal": {"on": 3.2, "off": 2.2}}
+			],
+			"chain": ["a", "b", "c", "d"],
+			"waters": [[310, 110], [100, 660]],
+			"hazards": [{"kind": "vent", "pos": [300, 440], "r": 22}]
+		},
+		"p2": {
+			"len": 760,
+			"shadows": [
+				{"id": "a", "kind": "awning", "rect": [200, 20, 150, 120]},
+				{"id": "b", "kind": "awning", "rect": [40, 220, 140, 110]},
+				{"id": "c", "kind": "awning", "rect": [170, 372, 170, 126]},
+				{"id": "d", "kind": "building", "rect": [60, 584, 200, 140]},
+				{"id": "m1", "kind": "cloud", "circle": [110, 470, 58], "move": {"amp": [0, 70], "period": 6.0}}
+			],
+			"chain": ["a", "b", "c", "d"],
+			"waters": [[320, 300], [310, 660]],
+			"hazards": [{"kind": "cart", "d": 540, "period": 3.0, "speed": 235, "dir": 1}, {"kind": "vent", "pos": [215, 270], "r": 19}]
+		},
+		"p3": {
+			"len": 760,
+			"shadows": [
+				{"id": "a", "kind": "building", "rect": [28, 20, 130, 140]},
+				{"id": "b", "kind": "building", "poly": [[150, 230], [362, 230], [362, 300], [230, 340]]},
+				{"id": "c", "kind": "tree", "circle": [110, 430, 60]},
+				{"id": "d", "kind": "awning", "rect": [190, 540, 150, 110]},
+				{"id": "e", "kind": "awning", "rect": [60, 690, 150, 60]},
+				{"id": "m1", "kind": "signal", "rect": [205, 380, 125, 100], "signal": {"on": 3.0, "off": 2.5}}
+			],
+			"chain": ["a", "b", "c", "d", "e"],
+			"waters": [[270, 430], [70, 300]],
+			"hazards": [{"kind": "vent", "pos": [300, 510], "r": 18}, {"kind": "vent", "pos": [55, 570], "r": 19}]
+		},
+		"p4": {
+			"len": 760,
+			"shadows": [
+				{"id": "a", "kind": "awning", "rect": [120, 20, 150, 136]},
+				{"id": "b", "kind": "awning", "rect": [50, 244, 150, 110]},
+				{"id": "c", "kind": "awning", "rect": [220, 400, 130, 126]},
+				{"id": "d", "kind": "building", "rect": [70, 614, 190, 126]},
+				{"id": "m1", "kind": "cloud", "circle": [300, 265, 58], "move": {"amp": [60, 0], "period": 6.5}}
+			],
+			"chain": ["a", "b", "c", "d"],
+			"waters": [[320, 140], [310, 690]],
+			"hazards": [{"kind": "cart", "d": 200, "period": 2.8, "speed": 245, "dir": 1}, {"kind": "cart", "d": 570, "period": 3.1, "speed": 230, "dir": -1}]
+		},
+		"h1": {
+			"len": 760,
+			"shadows": [
+				{"id": "a", "kind": "awning", "rect": [60, 20, 110, 150]},
+				{"id": "b", "kind": "awning", "rect": [230, 150, 110, 120]},
+				{"id": "c", "kind": "building", "poly": [[28, 350], [200, 330], [200, 440], [28, 460]]},
+				{"id": "d", "kind": "tree", "circle": [280, 540, 60]},
+				{"id": "e", "kind": "awning", "rect": [90, 640, 160, 100]},
+				{"id": "m1", "kind": "cloud", "rect": [90, 480, 120, 60], "move": {"amp": [60, 0], "period": 5.0}},
+				{"id": "m2", "kind": "signal", "rect": [240, 330, 100, 100], "signal": {"on": 2.6, "off": 2.6}}
+			],
+			"chain": ["a", "b", "c", "d", "e"],
+			"waters": [[290, 380], [60, 580]],
+			"hazards": [{"kind": "vent", "pos": [300, 62], "r": 21}]
+		},
+		"h2": {
+			"len": 760,
+			"shadows": [
+				{"id": "a", "kind": "awning", "rect": [200, 20, 140, 130]},
+				{"id": "b", "kind": "building", "rect": [50, 180, 150, 126]},
+				{"id": "c", "kind": "awning", "rect": [150, 394, 170, 106]},
+				{"id": "d", "kind": "tree", "circle": [100, 600, 58]},
+				{"id": "e", "kind": "awning", "rect": [220, 660, 130, 90]},
+				{"id": "m1", "kind": "signal", "rect": [230, 540, 110, 90], "signal": {"on": 3.0, "off": 2.4}},
+				{"id": "m2", "kind": "cloud", "circle": [290, 250, 54], "move": {"amp": [0, 60], "period": 7.0}}
+			],
+			"chain": ["a", "b", "c", "d", "e"],
+			"waters": [[330, 160], [285, 585]],
+			"hazards": [{"kind": "cart", "d": 350, "period": 3.0, "speed": 240, "dir": 1}, {"kind": "vent", "pos": [60, 470], "r": 20}]
+		},
+		"h3": {
+			"len": 760,
+			"shadows": [
+				{"id": "a", "kind": "awning", "rect": [140, 20, 110, 140]},
+				{"id": "b", "kind": "building", "rect": [28, 230, 120, 90]},
+				{"id": "c", "kind": "building", "rect": [240, 300, 122, 90]},
+				{"id": "d", "kind": "awning", "rect": [100, 460, 130, 100]},
+				{"id": "e", "kind": "tree", "circle": [290, 650, 60]},
+				{"id": "m1", "kind": "cloud", "circle": [85, 630, 58], "move": {"amp": [55, 0], "period": 6.0}},
+				{"id": "m2", "kind": "signal", "rect": [150, 335, 80, 105], "signal": {"on": 2.8, "off": 2.8}}
+			],
+			"chain": ["a", "b", "c", "d", "e"],
+			"waters": [[330, 180], [60, 430]],
+			"hazards": [{"kind": "vent", "pos": [300, 505], "r": 21}, {"kind": "vent", "pos": [196, 262], "r": 17}]
+		},
+		"h4": {
+			"len": 760,
+			"shadows": [
+				{"id": "a", "kind": "awning", "rect": [60, 20, 180, 126]},
+				{"id": "b", "kind": "awning", "rect": [180, 234, 150, 116]},
+				{"id": "c", "kind": "awning", "rect": [40, 392, 140, 124]},
+				{"id": "d", "kind": "building", "rect": [150, 604, 180, 126]},
+				{"id": "m1", "kind": "signal", "rect": [250, 440, 100, 90], "signal": {"on": 3.0, "off": 2.2}}
+			],
+			"chain": ["a", "b", "c", "d"],
+			"waters": [[330, 130], [60, 640]],
+			"hazards": [{"kind": "cart", "d": 190, "period": 2.9, "speed": 240, "dir": 1}, {"kind": "cart", "d": 560, "period": 3.1, "speed": 235, "dir": -1}]
+		}
+	}
+}

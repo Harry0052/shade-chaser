@@ -1,0 +1,116 @@
+{
+	"_comment": "Unlockables. cost is in banked water drops. Shoes are cosmetic. The parasol is an assist: it slows heat gain and its runs are scored on a separate assist best.",
+	"districts": [
+		{
+			"id": "district_plaza",
+			"name": "Sandstone Plaza",
+			"cost": 0,
+			"ground": "F6D06F",
+			"ground_alt": "EFC45E",
+			"line": "E2B24C",
+			"side": "D9A94A"
+		},
+		{
+			"id": "district_harbor",
+			"name": "Harbor Market",
+			"cost": 30,
+			"ground": "EBD9A0",
+			"ground_alt": "E2CD8E",
+			"line": "CDB877",
+			"side": "B9C6B0"
+		}
+	],
+	"shoes": [
+		{
+			"id": "shoes_canvas",
+			"name": "Canvas Runners",
+			"cost": 0,
+			"color": "F9F6EB",
+			"print": "5FB6C9"
+		},
+		{
+			"id": "shoes_coral",
+			"name": "Coral Dashers",
+			"cost": 12,
+			"color": "FF7448",
+			"print": "FF9E7E"
+		}
+	],
+	"assists": [
+		{
+			"id": "assist_none",
+			"name": "No parasol",
+			"cost": 0
+		},
+		{
+			"id": "assist_parasol",
+			"name": "Parasol (assist)",
+			"cost": 18
+		}
+	],
+	"journal": [
+		{
+			"id": "j_first_run",
+			"title": "First steps",
+			"text": "Finish a run.",
+			"stat": "total_runs",
+			"goal": 1
+		},
+		{
+			"id": "j_100m",
+			"title": "A hundred metres",
+			"text": "Reach 100 m in one run.",
+			"stat": "best_distance",
+			"goal": 100
+		},
+		{
+			"id": "j_300m",
+			"title": "Across the plaza",
+			"text": "Reach 300 m in one run.",
+			"stat": "best_distance",
+			"goal": 300
+		},
+		{
+			"id": "j_700m",
+			"title": "Sunproof",
+			"text": "Reach 700 m in one run.",
+			"stat": "best_distance",
+			"goal": 700
+		},
+		{
+			"id": "j_streak5",
+			"title": "Shade hopper",
+			"text": "Chain 5 shadow hops.",
+			"stat": "best_streak",
+			"goal": 5
+		},
+		{
+			"id": "j_streak10",
+			"title": "Never still",
+			"text": "Chain 10 shadow hops.",
+			"stat": "best_streak",
+			"goal": 10
+		},
+		{
+			"id": "j_relief",
+			"title": "Close call",
+			"text": "Reach shade with heat at 90 or more.",
+			"stat": "total_reliefs",
+			"goal": 1
+		},
+		{
+			"id": "j_water20",
+			"title": "Well watered",
+			"text": "Collect 20 water bottles in total.",
+			"stat": "lifetime_drops",
+			"goal": 20
+		},
+		{
+			"id": "j_harbor",
+			"title": "Sea breeze",
+			"text": "Reach 200 m in Harbor Market.",
+			"stat": "best_distance_district_harbor",
+			"goal": 200
+		}
+	]
+}
