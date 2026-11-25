@@ -304,6 +304,66 @@ func test_same_seed_and_inputs_give_identical_runs() -> void:
 	eq(results[0], results[1], "replaying a seed reproduces the run exactly")
 
 
+func test_frame_rate_independence_30_vs_60_fps() -> void:
+	var outcomes: Array[String] = []
+	for fps in [30, 60, 120, 47]:
+		var street := GameData.make_director(4, "district_plaza", false)
+		var sim := ShadeSim.new(ShadeFixtures.tuning(), street, 0)
+		var bot := ShadeAutopilot.new(sim)
+		var clock := SimClock.new()
+		var ticks := 0
+		for frame in int(12.0 * fps):  # twelve seconds of frames
+			for step_i in clock.advance(1.0 / float(fps)):
+				if ticks < 700:  # compare the same number of fixed steps
+					bot.act()
+					sim.step()
+					ticks += 1
+		eq(ticks, 700, "%d fps reaches 700 simulation ticks within 12 s" % fps)
+		outcomes.append("%s|%.4f|%d|%d" % [sim.pos, sim.heat, sim.score, sim.hops])
+	for i in range(1, outcomes.size()):
+		eq(outcomes[i], outcomes[0], "the run is identical whatever the frame rate")
+	var clock2 := SimClock.new()
+	eq(clock2.advance(3.0), SimClock.MAX_STEPS_PER_FRAME, "a long hitch is capped (no spiral of death)")
+	eq(clock2.advance(0.0), 0, "and the backlog is dropped")
+
+
+func test_a_run_starts_standing_in_shade_and_that_is_not_a_hop() -> void:
+	for seed_value in [1, 7, 23]:
+		var sim := ShadeSim.new(ShadeFixtures.tuning(), GameData.make_director(seed_value, "district_plaza", false), 0)
+		ok(sim.shaded and not sim.shadow_uid.is_empty(), "seed %d: the runner starts in a shadow" % seed_value)
+		eq(sim.shade_at(sim.pos, 0.0), sim.shadow_uid, "seed %d: and really is inside it" % seed_value)
+		sim.set_input(Vector2(0, -1), true)  # crawl: stay in the starting shadow
+		for i in 30:
+			sim.step()
+		eq(sim.hops, 0, "seed %d: no hop for the starting shadow" % seed_value)
+		eq(sim.streak, 0, "seed %d: no streak either" % seed_value)
+		eq(ShadeFixtures.count_events(sim, "hop"), 0, "seed %d: and no hop feedback" % seed_value)
+		le(sim.heat, float(sim.t["heat_start"]), "seed %d: heat only falls there" % seed_value)
+
+
+func test_training_revive_puts_the_runner_back_in_the_first_shadow() -> void:
+	var t := ShadeFixtures.tuning()
+	var sim := ShadeSim.new(t, GameData.make_director(3, "district_plaza", true), 0)
+	var start := sim.pos
+	sim.set_input(Vector2(1, 1), true)
+	ShadeFixtures.step_until(sim, func() -> bool: return not sim.shaded, 600)
+	sim.heat = 99.9
+	ShadeFixtures.step_until(sim, func() -> bool: return sim.dead, 60)
+	ok(sim.dead, "overheats")
+	var score := sim.score
+	sim.revive(sim.street.first_index())
+	no(sim.dead, "revived")
+	eq(sim.death_reason, "", "no stale reason")
+	eq(sim.pos, start, "back at the starting spot")
+	ok(sim.shaded, "standing in shade")
+	eq(sim.heat, float(t["heat_start"]), "heat reset")
+	eq(sim.streak, 0, "streak reset")
+	eq(sim.input, Vector2.ZERO, "no stuck steering")
+	eq(sim.score, score, "score kept")
+	sim.step()
+	no(sim.dead, "and the run goes on")
+
+
 func test_random_input_stress_keeps_every_invariant() -> void:
 	var t := ShadeFixtures.tuning()
 	var rng := RandomNumberGenerator.new()

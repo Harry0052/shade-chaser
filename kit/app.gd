@@ -305,12 +305,17 @@ func handle_back() -> void:
 func quit_app(exit_code: int = 0) -> void:
 	Save.flush()
 	Audio.shutdown()
-	UI.release()
 	Engine.time_scale = 1.0
+	# take the interface down first: nothing may draw text once the fonts are released
+	if _host != null:
+		_host.visible = false
+	if _modal_host != null:
+		_modal_host.visible = false
 	# give the audio thread a moment of real time to let go of its streams
 	var until := Time.get_ticks_msec() + 120
 	while Time.get_ticks_msec() < until:
 		await get_tree().process_frame
+	UI.release()
 	get_tree().quit(exit_code)
 
 

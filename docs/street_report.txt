@@ -1,0 +1,6 @@
+Shade Chaser - street survivability sweep
+4.7.2-stable (official), 2026-11-24T22:55:28
+Every pooled street (40 seeds x 2 districts) is played for 40 chunks (1520 m) by the reference auto-player,
+which only uses each chunk's guaranteed chain of stationary shadows and waits for carts.
+
+STREETS: 80 played, 0 deaths, peak heat median 54 / max 87 (limit 100), average score 18748, 50 s

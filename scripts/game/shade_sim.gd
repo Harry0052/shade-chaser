@@ -67,17 +67,33 @@ func _init(tuning: Dictionary, director: ShadeDirector, start_chunk: int = 0) ->
 func place_in_chunk(index: int) -> void:
 	var c := street.chunk(index)
 	var chain: Array = c["chain"]
-	if chain.is_empty():
-		pos = Vector2(float(t["world_width"]) * 0.5, float(c["d0"]) + 40.0)
-	else:
-		var s: Dictionary = c["shadows"][int(chain[0])]
-		pos = s["centroid"]
-	vel = Vector2(0.0, float(t["jog_speed"]))
 	shaded = false
 	shadow_uid = ""
 	last_shadow_uid = ""
+	if chain.is_empty():
+		pos = Vector2(float(t["world_width"]) * 0.5, float(c["d0"]) + 40.0)
+	else:
+		# already standing in this shade: it is the starting point, not a hop
+		var s: Dictionary = c["shadows"][int(chain[0])]
+		pos = s["centroid"]
+		shaded = true
+		shadow_uid = str(s["uid"])
+		last_shadow_uid = shadow_uid
+	vel = Vector2(0.0, float(t["jog_speed"]))
 	sun_time = 0.0
 	camp_time = 0.0
+
+
+## Tutorial only: stand the runner back in the first shadow of chunk `index`.
+func revive(index: int) -> void:
+	dead = false
+	death_reason = ""
+	heat = float(t["heat_start"])
+	streak = 0
+	input = Vector2.ZERO
+	touching = false
+	_warned = false
+	place_in_chunk(maxi(index, street.first_index()))
 
 
 func heat_rise() -> float:

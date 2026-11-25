@@ -58,6 +58,12 @@ func _configure(save: Dictionary) -> void:
 	sim.heat_scale = float(GameData.tuning["parasol_heat_scale"]) if assist else 1.0
 
 
+## Shadow-training is over: heat rises at the normal rate from here on.
+func end_tutorial() -> void:
+	with_tutorial = false
+	sim.heat_scale = float(GameData.tuning["parasol_heat_scale"]) if assist else 1.0
+
+
 func retry(save: Dictionary) -> RunSession:
 	finish(save)
 	return RunSession.start_new(save, false)

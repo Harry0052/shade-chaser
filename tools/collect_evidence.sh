@@ -62,6 +62,7 @@ grep -E "ERROR|leaked|Aborted" "$TMP/soak.log" | grep -v "V-Sync" && FAILED=1
 
 echo "== Android debug export"
 mkdir -p build
+: > build/.gdignore  # keep Godot from importing exported files as project assets
 NAME="$(basename "$(pwd)")"
 "$GODOT" --headless --path . --audio-driver Dummy --export-debug "Android" "build/$NAME-debug.apk" > "$TMP/android.log" 2>&1
 {

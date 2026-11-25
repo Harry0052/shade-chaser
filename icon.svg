@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Shade Chaser icon: a runner stepping from the sun-bleached plaza into deep teal shade. Original artwork. -->
+  <rect width="1024" height="1024" fill="#F6D06F"/>
+  <rect x="0" y="0" width="342" height="342" fill="#EFC45E"/><rect x="342" y="342" width="341" height="341" fill="#EFC45E"/>
+  <rect x="683" y="683" width="341" height="341" fill="#EFC45E"/><rect x="683" y="0" width="341" height="342" fill="#F2CA66"/>
+  <rect x="0" y="683" width="342" height="341" fill="#F2CA66"/>
+  <g stroke="#E2B24C" stroke-width="9"><line x1="342" y1="0" x2="342" y2="1024"/><line x1="683" y1="0" x2="683" y2="1024"/>
+  <line x1="0" y1="342" x2="1024" y2="342"/><line x1="0" y1="683" x2="1024" y2="683"/></g>
+  <circle cx="800" cy="224" r="410" fill="#173A47"/>
+  <circle cx="800" cy="224" r="410" fill="none" stroke="#0E2832" stroke-width="10" opacity="0.5"/>
+  <g fill="#2F93AE">
+    <ellipse cx="166" cy="902" rx="26" ry="40" transform="rotate(38 166 902)"/>
+    <ellipse cx="282" cy="842" rx="26" ry="40" transform="rotate(38 282 842)"/>
+    <ellipse cx="262" cy="716" rx="26" ry="40" transform="rotate(38 262 716)"/>
+  </g>
+  <g transform="translate(520 508) rotate(38) scale(16.5)">
+    <ellipse cx="2.5" cy="3.5" rx="13.5" ry="11" fill="#000000" opacity="0.22"/>
+    <ellipse cx="-5" cy="-6" rx="4.6" ry="6.4" fill="#0B1E26"/><ellipse cx="-5" cy="-6" rx="3.2" ry="5" fill="#F9F6EB"/>
+    <ellipse cx="5" cy="10" rx="4.6" ry="6.4" fill="#0B1E26"/><ellipse cx="5" cy="10" rx="3.2" ry="5" fill="#F9F6EB"/>
+    <circle cx="-12.5" cy="6.5" r="4.6" fill="#0B1E26"/><circle cx="-12.5" cy="6.5" r="3.2" fill="#E9B48A"/>
+    <circle cx="12.5" cy="-4.5" r="4.6" fill="#0B1E26"/><circle cx="12.5" cy="-4.5" r="3.2" fill="#E9B48A"/>
+    <circle cx="0" cy="0" r="11.6" fill="#0B1E26"/><circle cx="0" cy="0" r="9.6" fill="#F9F6EB"/>
+    <rect x="-6.5" y="2.6" width="13" height="2" rx="1" fill="#C9C6BB"/>
+    <circle cx="0" cy="-2.5" r="7.6" fill="#0B1E26"/><circle cx="0" cy="-2.5" r="6" fill="#F6D06F"/>
+    <ellipse cx="0" cy="-8.2" rx="5.2" ry="3.4" fill="#0B1E26"/><ellipse cx="0" cy="-8.2" rx="4" ry="2.4" fill="#D9A94A"/>
+  </g>
+</svg>

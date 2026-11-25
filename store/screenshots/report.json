@@ -1,0 +1,31 @@
+{
+  "bot": "res://tests/bot_store_shots.gd",
+  "failures": [],
+  "passed": true,
+  "state_log": [
+    "BOOT>HOME",
+    "HOME>TUTORIAL",
+    "TUTORIAL>PLAYING",
+    "PLAYING>RESULTS",
+    "RESULTS>HOME"
+  ],
+  "steps": [
+    "hires shot: 01_home.png 1290x2796",
+    "hires shot: 02_training.png 1290x2796",
+    "hires shot: 03_hop_the_shadows.png 1290x2796",
+    "hires shot: 04_streak.png 1290x2796",
+    "ok: auto-player alive for the screenshots",
+    "hires shot: 05_too_hot.png 1290x2796",
+    "hires shot: 06_results.png 1290x2796",
+    "hires shot: 07_city_map.png 1290x2796"
+  ],
+  "viewport": [
+    390.0,
+    845.0
+  ],
+  "warnings": [],
+  "window": [
+    430,
+    932
+  ]
+}

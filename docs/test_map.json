@@ -1,0 +1,43 @@
+{
+	"title": "Shade Chaser",
+	"sweeps": [
+		{"label": "Street sweep (every pooled street, both districts, 1.5 km each)", "file": "docs/street_report.txt", "prefixes": ["STREETS:"], "ok_pattern": "\\b0 deaths"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Shade collision matches visible shape.",
+			"tests": ["test_shade.gd::test_t01_shade_collision_matches_the_visible_shape"],
+			"bot": ["street A: every sampled pixel agrees with the shade rules", "street B: every sampled pixel agrees with the shade rules"]},
+		{"id": "T02", "text": "Meter only increases when outside all shadows.",
+			"tests": ["test_shade.gd::test_t02_meter_only_rises_outside_all_shadows"], "bot": ["heat rises in the sun", "heat falls in the shade"]},
+		{"id": "T03", "text": "Water never exceeds max cooling.",
+			"tests": ["test_shade.gd::test_t03_water_never_exceeds_max_cooling"]},
+		{"id": "T04", "text": "Entering shade at 99 heat can save the player.",
+			"tests": ["test_shade.gd::test_t04_entering_shade_at_99_heat_can_save_the_player"]},
+		{"id": "T05", "text": "All generated crossings have a viable path.",
+			"tests": ["test_street.gd::test_t05_every_chunk_has_a_viable_shaded_route", "test_street.gd::test_t05_routes_connect_across_every_chunk_boundary", "test_street.gd::test_hazards_are_never_hidden_and_never_on_the_route", "test_street.gd::test_careful_play_survives_long_runs_on_every_sampled_street"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["home shows a PLAY button"]},
+		{"case": "First tutorial", "bot": ["first run starts in TUTORIAL state", "training hands over to PLAYING", "tutorial completion is saved"]},
+		{"case": "Interruption / phone call", "how": "Simulated: the OS 'application paused' notification is sent mid-run. A real call needs a device.", "bot": ["backgrounding the app pauses the run"]},
+		{"case": "App background then resume", "bot": ["backgrounding the app pauses the run", "save is flushed on background"], "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Rapid double tapping", "how": "Steering is a held drag, so repeated taps only restart the stick; random taps are part of the stress test and the soak.", "tests": ["test_shade.gd::test_random_input_stress_keeps_every_invariant"], "soak": true},
+		{"case": "Swipe off-screen", "how": "The soak drags touches past the bottom edge of the screen; the stick follows a thumb that drifts far.", "soak": true, "bot": ["dragging left steers left", "dragging right steers right"]},
+		{"case": "Orientation / aspect mismatch", "how": "Portrait is locked in the project settings; layouts are checked from 9:16 phones to a 3:4 tablet. Rotating a real device is in the manual plan.", "sizes": 4},
+		{"case": "30 fps vs 60 fps", "tests": ["test_shade.gd::test_frame_rate_independence_30_vs_60_fps"]},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion"], "bot": ["reduce-motion toggle switches on", "dragging the SFX slider lowers the volume"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission; every check here ran offline.", "tests": ["test_kit.gd::test_game_needs_no_network"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_progress.gd::test_sanitize_repairs_bad_save_data"]},
+		{"case": "Full replay / reset", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings"], "bot": ["confirming starts a fresh run", "retry starts a clean run in the shade"]},
+		{"case": "Completion twice in one frame", "tests": ["test_progress.gd::test_a_run_is_banked_exactly_once", "test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["each bottle became exactly one drop"]},
+		{"case": "Launch on small screen", "bot_label": "360x640"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]}
+	],
+	"not_tested": [
+		"Play on a physical phone or tablet: touch feel, real frame rate, heat and battery, real notches. The play-throughs use scripted touches on a software renderer.",
+		"Sound by ear. Levels, lengths and the loop seam were checked numerically only.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"Device rotation, incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}
