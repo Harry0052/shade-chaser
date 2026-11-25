@@ -201,6 +201,7 @@ func run() -> void:
 	expect(App.state == "TUTORIAL", "first run starts in TUTORIAL state")
 	await wait_for("IntroModal")
 	await wait(0.3)
+	audit_layout()
 	await shot("onboarding")
 	var sim := _sim()
 	var frozen := sim.tick

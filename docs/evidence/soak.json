@@ -208,9 +208,10 @@
     "soak ran 20.0 minutes of game time",
     "actions: {\"app_pause\":100,\"back\":198,\"button\":733,\"hold\":1237,\"swipe\":213,\"tap\":1155,\"wait\":265}",
     "screens visited: home, map, game, journal, results | states: HOME, TUTORIAL, PAUSED, PLAYING, RESULTS",
-    "runs started: 106 | observed dead frames: 164 | navigations: 335 | longest stall: 11.2 s",
+    "runs started: 105 | observed dead frames: 157 | navigations: 341 | longest stall: 10.2 s",
     "ok: soak reached its full duration",
     "ok: soak visited at least three different screens",
+    "ok: soak got past the tutorial into real play",
     "ok: soak played several runs"
   ],
   "viewport": [
