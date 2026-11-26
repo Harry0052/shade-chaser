@@ -115,7 +115,10 @@ func _show_intro() -> void:
 			row.add_child(ic)
 		else:
 			row.add_child(StateIcon.new(kind, 30.0))
-		row.add_child(UI.label(str(line[1]), 18, Pal.NEUTRAL, true, HORIZONTAL_ALIGNMENT_LEFT))
+		var text := UI.label(str(line[1]), 18, Pal.NEUTRAL, true, HORIZONTAL_ALIGNMENT_LEFT)
+		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # wrap inside the card on narrow phones
+		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(text)
 		_intro.add(row)
 	_intro.add_button("Let's go", "primary", "go")
 	App.push_modal(_intro)

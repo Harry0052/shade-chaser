@@ -1,4 +1,4 @@
-build/shade-chaser-debug.apk: 29454984 bytes
+build/shade-chaser-debug.apk: 29459229 bytes
 Verifies
 Verified using v2 scheme (APK Signature Scheme v2): true
 Verified using v3 scheme (APK Signature Scheme v3): true
