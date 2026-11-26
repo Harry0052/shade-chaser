@@ -20,7 +20,7 @@
 		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["home shows a PLAY button"]},
 		{"case": "First tutorial", "bot": ["first run starts in TUTORIAL state", "training hands over to PLAYING", "tutorial completion is saved"]},
 		{"case": "Interruption / phone call", "how": "Simulated: the OS 'application paused' notification is sent mid-run. A real call needs a device.", "bot": ["backgrounding the app pauses the run"]},
-		{"case": "App background then resume", "bot": ["backgrounding the app pauses the run", "save is flushed on background"], "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "App background then resume", "bot": ["backgrounding the app pauses the run", "save is flushed on background"], "tests": ["test_kit.gd::test_flush_saves_every_change_even_without_commit", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
 		{"case": "Rapid double tapping", "how": "Steering is a held drag, so repeated taps only restart the stick; random taps are part of the stress test and the soak.", "tests": ["test_shade.gd::test_random_input_stress_keeps_every_invariant"], "soak": true},
 		{"case": "Swipe off-screen", "how": "The soak drags touches past the bottom edge of the screen; the stick follows a thumb that drifts far.", "soak": true, "bot": ["dragging left steers left", "dragging right steers right"]},
 		{"case": "Orientation / aspect mismatch", "how": "Portrait is locked in the project settings; layouts are checked from 9:16 phones to a 3:4 tablet. Rotating a real device is in the manual plan.", "sizes": 4},
